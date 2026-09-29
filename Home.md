@@ -24,7 +24,7 @@ sword
 x3vSP91n
 ```
 
-That output is exact. It came from 2.0.0 run twice under Node 24, once as CommonJS, and under Deno 2.9 and Bun 1.4, and all five runs printed the same four lines. Change the seed and every line changes.
+That output is exact. It came from 2.0.1 run twice under Node 24, once as CommonJS, and under Deno 2.9 and Bun 1.4, and all five runs printed the same four lines. Change the seed and every line changes.
 
 ## The pages
 
@@ -43,4 +43,4 @@ That output is exact. It came from 2.0.0 run twice under Node 24, once as Common
 - [seeded-random-utilities on npm](https://www.npmjs.com/package/seeded-random-utilities)
 - [Issues](https://github.com/m4bwav/seeded-random-utilities/issues), and [SECURITY.md](https://github.com/m4bwav/seeded-random-utilities/blob/master/SECURITY.md) for security reports
 
-The current version is 2.0.0, published on 2026-09-25.
+The current version is 2.0.1, published on 2026-09-29. It has the same code and gives the same numbers as 2.0.0.

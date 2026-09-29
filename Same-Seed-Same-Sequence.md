@@ -1,11 +1,11 @@
-A seed fixes every result a generator will give: the same seed, algorithm and calls in the same order give the same values. This page shows how far that goes, with each claim checked against the published 2.0.0, and what breaks it.
+A seed fixes every result a generator will give: the same seed, algorithm and calls in the same order give the same values. This page shows how far that goes, with each claim checked against the published 2.0.1 (the same code as 2.0.0), and what breaks it.
 
 ## What stays the same
 
 - **Every run.** The [Home](Home) example printed the same four lines twice in a row.
 - **Every runtime.** The same example under Node 24.18, Deno 2.9.6 and Bun 1.4.2 printed identical output. The package's CI runs its tests on Node 20, 22, 24 and 26 on Linux, and on Node 24 on Windows and macOS, plus Bun and Deno. Its verify-published workflow runs the published package on the same Node lines on all three systems.
 - **Both module systems.** The ES module and CommonJS builds gave the same 1,000 numbers for the same seed.
-- **Every version since 1.0.** 2.0.0 returns what 1.1.4 returned for every call 1.1.4 handled, apart from three inputs 1.1.4 got wrong. [Versions and upgrading](Versions-and-Upgrading#checked-against-the-recorded-114-results) has the check: 316 of the 322 recorded 1.1.4 cases match exactly, and the other 6 are one of the three.
+- **Every version since 1.1.4.** 2.x returns what 1.1.4 returned for every call 1.1.4 handled, apart from three inputs 1.1.4 got wrong. [Versions and upgrading](Versions-and-Upgrading#checked-against-the-recorded-114-results) has the check: 316 of the 322 recorded 1.1.4 cases match exactly, and the other 6 are one of the three. Before 1.1.4, `shuffle` ignored the seed, so no version can repeat a 1.0.0 to 1.1.3 shuffle ([Upgrading from 1.0.0 to 1.1.3](Versions-and-Upgrading#upgrading-from-100-to-113)).
 
 Why engines agree: every number is `k / 2^32` or is built from such numbers with `+`, `-`, `*`, `/`, `Math.floor`, `Math.ceil` and `Math.imul`, which ECMAScript defines exactly. The package uses no `Math.log`, `Math.sin` or similar functions, whose results the standard leaves to each engine. (From the maintainer's research note, `ai-docs/notes/2026-09-25-rand-seed-history-and-the-1-1-4-golden-sequences.md`.)
 

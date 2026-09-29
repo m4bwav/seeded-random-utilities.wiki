@@ -1,4 +1,4 @@
-The repository has no issues yet (checked 2026-09-28), so these are the questions the README, the changelog and the checks for this wiki raise. Open an [issue](https://github.com/m4bwav/seeded-random-utilities/issues) for anything missing.
+The repository has no issues yet (checked 2026-09-29), so these are the questions the README, the changelog and the checks for this wiki raise. Open an [issue](https://github.com/m4bwav/seeded-random-utilities/issues) for anything missing.
 
 ## Can I use it for passwords, tokens or game money?
 
@@ -6,7 +6,7 @@ No. Anyone who learns the seed, or sees a few outputs, can compute the whole seq
 
 ## Will my numbers change when I upgrade?
 
-Not within 2.x: the repository's rules say a fix that would change a sequence goes under a new name, and its tests hold 2.0.0 to 150 recorded cases. From 1.x to 2.0.0 they stay the same except for number seeds, emoji in shuffled strings, and misspelt algorithm names. [Versions and upgrading](Versions-and-Upgrading#the-three-exceptions) has all three, with a check against the recorded 1.1.4 results.
+Not within 2.x. The repository's rules say a fix that would change a sequence goes under a new name. Its tests hold every release to 507 cases recorded from the published 2.0.0. From 1.1.4 to 2.x they stay the same except for number seeds, emoji in shuffled strings, and misspelt algorithm names. [Versions and upgrading](Versions-and-Upgrading#the-three-exceptions) has all three, with a check against the recorded 1.1.4 results. Coming from 1.0.0 to 1.1.3, every shuffle changes, and so does every number drawn after one. Those versions shuffled with `Math.random()` ([Upgrading from 1.0.0 to 1.1.3](Versions-and-Upgrading#upgrading-from-100-to-113)).
 
 ## I seeded 1.x with a number and 2.0 gives different results. Why?
 

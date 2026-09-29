@@ -1,4 +1,4 @@
-Every error 2.0.0 throws, with its exact message, and what the odd inputs that do not throw return. All of it was printed by the published package. Errors are `TypeError` for a value of the wrong kind and `RangeError` for a value out of range. Most messages start with the method's name. The constructor's do not, and neither do the three kept from 1.1.4, which start with "Parameter".
+Every error 2.0.1 throws (the same as 2.0.0), with its exact message, and what the odd inputs that do not throw return. All of it was printed by the published package. Errors are `TypeError` for a value of the wrong kind and `RangeError` for a value out of range. Most messages start with the method's name. The constructor's do not, and neither do the three kept from 1.1.4, which start with "Parameter".
 
 ## The constructor
 
@@ -85,6 +85,19 @@ getUniqueRandomIntegers(1.5, 10)
 generateRandomArrayOfUniqueIntegers(-1, 3)
   RangeError: Parameter amount cannot be negative
 ```
+
+Weights that are each finite but add up to more than `Number.MAX_VALUE` overflow to `Infinity`, and get the same message as weights that add up to 0:
+
+```js
+const rng = new SeededRandomUtilities('errors');
+console.log(throws(() => rng.selectWeightedRandomElement(['a', 'b'], [Number.MAX_VALUE, Number.MAX_VALUE])));
+```
+
+```text
+RangeError: selectWeightedRandomElement: the weights must add up to more than 0
+```
+
+`throws` is the verification script's helper that prints an error's name and message.
 
 ## Saved state
 

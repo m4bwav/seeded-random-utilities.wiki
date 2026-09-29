@@ -1,4 +1,4 @@
-Each recipe runs as shown against 2.0.0, with `import SeededRandomUtilities from 'seeded-random-utilities';` at the top, and prints what is shown under it. The seeds are part of each recipe: change one and the output changes.
+Each recipe runs as shown against 2.0.1, with `import SeededRandomUtilities from 'seeded-random-utilities';` at the top, and prints what is shown under it. The seeds are part of each recipe: change one and the output changes.
 
 ## Roll dice
 

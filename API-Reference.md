@@ -1,4 +1,4 @@
-Everything version 2.0.0 exports, as listed from the installed package with `Object.keys` on both builds and from its declaration files. "Since" is the first version that had it: 1.0.0 and 1.1.4 were installed from npm and their exports and methods listed the same way. Nothing was added between 1.0.0 and 1.1.4 except the type rename noted below.
+Everything version 2.0.1 exports (the same as 2.0.0), as listed from the installed package with `Object.keys` on both builds and from its declaration files. "Since" is the first version that had it: 1.0.0, 1.1.3 and 1.1.4 were installed from npm and their exports and methods listed the same way. Nothing was added between 1.0.0 and 1.1.4 except the type rename noted below.
 
 ## Exports
 
@@ -8,7 +8,7 @@ Everything version 2.0.0 exports, as listed from the installed package with `Obj
 | `SeededRandomUtilities` | class | 2.0.0 | The same class as a named export |
 | `PRNG` | object and type | 1.0.0 | The algorithm names (see below). A TypeScript enum in 1.x |
 | `Rand` | class | 1.0.0 | rand-seed 0.1's generator class, with the same numbers. In 1.x it came from the rand-seed dependency; since 2.0.0 it is part of the package |
-| `RandomUtilities` | type | 1.1.0 | The interface the class implements, listing every instance method. 1.0.0 exported it as `ISeededRandomUtilities` |
+| `RandomUtilities` | type | 1.1.4 | The interface the class implements, listing every instance method. 1.0.0 to 1.1.3 exported it as `ISeededRandomUtilities` |
 | `Seed` | type | 2.0.0 | `string \| number` |
 | `RandomSource` | type | 2.0.0 | `{next(): number}`: anything the constructor can draw from |
 | `GeneratorState` | type | 2.0.0 | `{readonly algorithm: PRNG; readonly state: readonly number[]}`, what `getState()` returns |
@@ -57,7 +57,7 @@ Ranges are half-open: `[min, max)` includes `min` and excludes `max`. A method w
 | `selectUniqueRandomElements(array, picks)` | 1.0.0 | `picks` different elements in their original order (the whole array when `picks` is larger) | up to array length |
 | `selectWeightedRandomElement(array, weights)` | 2.0.0 | One element, with probability weight / total. Weight 0 is never chosen | 1 |
 | `getUniqueRandomIntegers(amount, max)`, `getUniqueRandomIntegers(amount, min, max)` | 2.0.0 | `amount` different integers from [min, max), in random order (at most 2^24) | `amount` |
-| `shuffle(array, copy = true)` | 1.0.0 | The elements in random order: a new array, or the same array shuffled in place when `copy` is `false` | array length |
+| `shuffle(array, copy = true)` | 1.0.0 | The elements in random order: a new array, or the same array shuffled in place when `copy` is `false`. Before 1.1.4 it used `Math.random()` and ignored the seed | array length |
 | `shuffle(string)` | 1.0.0 | The characters in random order, as a new string. Since 2.0.0 split by code point; 1.x cut emoji in half | string length |
 | `chooseBooleanRandomlyWithProbability(itemCount, picks = 1)` | 1.0.0 | `true` with probability picks / itemCount | 1 |
 | `getState()` | 2.0.0 | `{algorithm, state}`, plain data for `fromState`. Throws for a generator without a seed | 0 |

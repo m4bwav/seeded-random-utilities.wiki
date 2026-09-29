@@ -1,4 +1,4 @@
-Version 2.0.0 needs Node 20 or later (`engines` in the published `package.json`). It has no dependencies, so an install adds one package.
+Version 2.0.1 needs Node 20 or later (`engines` in the published `package.json`). It has no dependencies, so an install adds one package.
 
 ## Install
 
@@ -16,7 +16,7 @@ With yarn 4 the default install is Plug'n'Play, which has no `node_modules` fold
 Deno needs no install step. Import with the `npm:` prefix:
 
 ```js
-import SeededRandomUtilities from 'npm:seeded-random-utilities@2.0.0';
+import SeededRandomUtilities from 'npm:seeded-random-utilities@2.0.1';
 ```
 
 `deno run home.mjs` ran it with no permission flags (Deno 2.9.6).

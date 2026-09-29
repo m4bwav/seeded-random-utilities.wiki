@@ -1,16 +1,54 @@
 ## Releases
 
-Dates are from the npm registry; weekly downloads are npm's per-version counts for the week to 2026-09-27, read on 2026-09-28.
+Dates are from the npm registry; weekly downloads are npm's per-version counts for the week to 2026-09-27, read on 2026-09-29.
 
 | Version | Published | Downloads that week | Notes |
 |---|---|---|---|
-| 2.0.0 | 2026-09-25 | 188 | `latest`. TypeScript rewrite, no dependencies, the same numbers as 1.1.4 |
+| 2.0.1 | 2026-09-29 | (published after it) | `latest` and `next`. The same code and numbers as 2.0.0, with the README and CHANGELOG corrected and a release path that checks the tarball it stages |
+| 2.0.1-beta.2 | 2026-09-29 | (published after it) | The release rehearsal for 2.0.1 |
+| 2.0.0 | 2026-09-25 | 188 | TypeScript rewrite, no dependencies, the same numbers as 1.1.4 |
 | 2.0.0-beta.1 | 2026-09-25 | 134 | The release candidate for 2.0.0 |
-| 1.1.4 | 2019-11-25 | 88 | The same code as 1.1.3, published again |
-| 1.1.3, 1.1.2, 1.1.1, 1.1.0 | 2019-11-24 | 6, 5, 4, 3 | The interface is exported as `RandomUtilities` |
-| 1.0.0 | 2019-11-22 | 4 | First release, over rand-seed |
+| 1.1.4 | 2019-11-25 | 88 | `shuffle` draws from the seed, and the interface is renamed `RandomUtilities` |
+| 1.1.3, 1.1.2, 1.1.1, 1.1.0 | 2019-11-24 | 6, 5, 4, 3 | Deprecated. README and package metadata only: the same `dist/` as 1.0.0 |
+| 1.0.0 | 2019-11-22 | 4 | Deprecated. First release, over rand-seed. `shuffle` uses `Math.random()`; the interface is exported as `ISeededRandomUtilities` |
 
-In total: 494 downloads in the month to 2026-09-27 and 4,282 in the year to it. No version is deprecated on npm. `latest` is the only dist-tag. Every 1.x version still installs: 1.0.0 and 1.1.4 were installed on 2026-09-28, and both resolved their `rand-seed` dependency to 0.1.5.
+In total: 502 downloads in the month to 2026-09-27 and 4,291 in the year to it. Both dist-tags, `latest` and `next`, point at 2.0.1. Since 2026-09-29, 1.0.0 to 1.1.3 are deprecated on npm with this message:
+
+<!-- outputs: skip (npm view seeded-random-utilities@1.1.3 deprecated, read 2026-09-29) -->
+```text
+1.0.0 to 1.1.3 shuffle with Math.random, so shuffle and generateRandomArrayOfUniqueIntegers ignore the seed. Use 2.x, which keeps 1.1.4's sequences, or 1.1.4.
+```
+
+Every 1.x version still installs: 1.0.0, 1.1.3 and 1.1.4 were installed on 2026-09-29, and each resolved its `rand-seed` dependency to 0.1.5.
+
+## Upgrading from 1.0.0 to 1.1.3
+
+These versions shuffle with `Math.random()`, so `shuffle` and `generateRandomArrayOfUniqueIntegers` give a different answer on every run, whatever the seed. The check below makes five shuffles of the same 20 numbers with the same seed, then the same unique-integer call twice. It ran in 1.0.0, 1.1.3 and 1.1.4, each installed from npm:
+
+```js
+const deck = Array.from({length: 20}, (_, i) => i);
+const runs = Array.from({length: 5}, () => JSON.stringify(new Old('deck').shuffle(deck)));
+console.log(new Set(runs).size === 1);
+console.log(JSON.stringify(new Old('deck').generateRandomArrayOfUniqueIntegers(20, 30)) === JSON.stringify(new Old('deck').generateRandomArrayOfUniqueIntegers(20, 30)));
+```
+
+1.0.0 and 1.1.3 print:
+
+```text
+false
+false
+```
+
+1.1.4 prints:
+
+```text
+true
+true
+```
+
+2.x shuffles as 1.1.4 does ([the recorded 1.1.4 results](#checked-against-the-recorded-114-results) include its shuffles). So nothing a 1.1.3 shuffle returned can be reproduced by any version.
+
+Moving to 2.x also changes every number drawn after a shuffle. 1.1.4 made a shuffle draw from the seeded generator, and 1.1.3's drew nothing from it (CHANGELOG, 1.1.4). Calls that never shuffle give the same numbers from 1.0.0 to 1.1.4, since 1.1.4 changed only `shuffle` and the type name. 2.x keeps them too, apart from [the three exceptions](#the-three-exceptions). The type name changes as well; see [Types](#types).
 
 ## 1.x to 2.x in short
 
@@ -180,7 +218,19 @@ From the 2.0.0 CHANGELOG:
 - `selectRandomElement` returns `T | undefined`; `shuffle` returns `string` for a string and `T[]` for an array.
 - A class that implements `RandomUtilities` must add the new methods.
 
-1.0.0 exported the interface as `ISeededRandomUtilities` (read from its declaration file); 1.1.0 renamed it `RandomUtilities`, the name 2.0.0 keeps.
+1.0.0 to 1.1.3 export the interface as `ISeededRandomUtilities`; 1.1.4 renamed it `RandomUtilities`, the name 2.x keeps. The exports of each version's `dist/index.d.ts`, in 1.0.0 and 1.1.3:
+
+```text
+export { Rand }, export { PRNG }, export { ISeededRandomUtilities }
+```
+
+In 1.1.4:
+
+```text
+export { Rand }, export { PRNG }, export { RandomUtilities }
+```
+
+TypeScript code that imports `ISeededRandomUtilities` needs the new name.
 
 ## What comes next
 
