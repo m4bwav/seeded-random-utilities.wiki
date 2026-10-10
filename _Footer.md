@@ -1,1 +1,1 @@
-This wiki describes seeded-random-utilities 2.0.1 and was last updated on 2026-09-29. The library is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/seeded-random-utilities/issues).
+This wiki describes seeded-random-utilities 2.0.1 and was last updated on 2026-09-29. The library is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/seeded-random-utilities/issues). On npm: [seeded-random-utilities](https://www.npmjs.com/package/seeded-random-utilities).
